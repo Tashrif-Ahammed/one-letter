@@ -81,6 +81,8 @@ body{font-family:var(--ui);color:#fff;min-height:100vh;background:#0b1a2b;-webki
 .chip.g{background:#d8f0dc;color:#1f6b33}.chip.r{background:#f8d9d4;color:#9a2a1a}.chip.y{background:#fbeccb;color:#8a5a0b}
 .mini{border:0;border-radius:20px;padding:6px 13px;cursor:pointer;font:.82rem var(--ui);background:#e6dccb;color:#4a3626}
 .mini.p{background:var(--sky);color:#fff}.mini.d{background:#c0392b;color:#fff}
+.pend{background:#fff8e6;border:2px solid #f0d58a;border-radius:16px;padding:12px;margin-bottom:16px}.pend h3{font:600 1rem var(--ui);margin:0 0 10px;color:#8a5a0b}.pend .row{margin-bottom:8px}
+#bA{position:relative}#bA[data-n]:not([data-n="0"])::after{content:attr(data-n);position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#c0392b;color:#fff;font:600 .7rem/18px var(--ui);text-align:center}
 .bar{height:5px;border-radius:5px;background:#e6dccb;overflow:hidden;width:70px;margin-top:4px}.bar i{display:block;height:100%;background:var(--cof)}
 @media(max-width:600px){#letter{padding:46px 24px;margin-top:60px}.p{font-size:1.1rem;line-height:2}.pan{padding:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.p{filter:none;transform:none}}
@@ -109,9 +111,9 @@ firebase.initializeApp(window.FB);
 const auth=firebase.auth(),db=firebase.firestore(),FV=firebase.firestore.FieldValue;
 const S={app:{mode:'approval'},ready:0,opened:0,page:'',p:0,max:0,tab:'s'};
 const MODES={open:['সবার জন্য খোলা','Google দিয়ে যে কেউ ঢুকে পড়তে পারবে'],approval:['অনুমোদন লাগবে','নতুন কেউ ঢুকলে অপেক্ষায় থাকবে, আপনি অনুমোদন দিলে পড়তে পারবে'],closed:['নতুন লগইন বন্ধ','আগে অনুমোদিতরা পড়তে পারবে, নতুন কেউ ঢুকতে পারবে না'],private:['প্রাইভেট','শুধু আপনি চিঠি দেখতে পারবেন, বাকিরা ঢুকলেও কিছু দেখবে না'],locked:['পুরো সাইট তালাবন্ধ','লগইন বোতামও দেখা যাবে না, সাইটটি পুরোপুরি বন্ধ']};
-const unav=(...x)=>h('div',{class:'card'},h('h1',{style:'margin:0 0 4px'},'Unavailable ✕'),...x);
+const unav=(...x)=>h('div',{class:'card'},h('h1',{style:'margin:0 0 4px'},'Unavailable !'),...x);
 const note=k=>{S.p=0;setSky(0);dock(0);const alt=S.user?h('button',{class:'tiny',onclick:()=>auth.signOut()},'Try different account'):'';
- show(k==='wait'?h('div',{class:'card'},h('h1',{style:'font-size:1.45rem;margin:0'},'Please wait until approved'),alt):unav(alt),'n'+(k==='wait'?'w':'u'))};
+ show(unav(alt),'nu')};
 /* sky */
 const K=[[0,[6,16,30],[16,42,68]],[.55,[30,78,120],[150,140,130]],[1,[96,170,220],[248,222,186]]];
 const mix=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t));
@@ -183,24 +185,27 @@ auth.onAuthStateChanged(u=>{unA.forEach(f=>f());unA=[];S.unL&&S.unL();Object.ass
  S.admin=!!u&&(u.email||'').toLowerCase()===(window.OWNER||'').toLowerCase()&&u.emailVerified!==false;
  const an=db.doc('config/app').onSnapshot(s=>{S.app=s.exists?s.data():{mode:'approval'};S.ready=1;route();S.redraw&&S.redraw()},()=>{S.ready=1;route()});unA.push(an);
  if(u&&!S.admin)unA.push(db.doc('users/'+u.uid).onSnapshot(s=>{if(s.exists){S.had=1;const k=s.data().kick||0;if(S.k0==null)S.k0=k;else if(k>S.k0){auth.signOut();return}}else if(S.had){auth.signOut();return}S.me=s.exists?s.data():null;route()},()=>route()));
- if(!u){S.ready=1;S.p=0;setSky(0);dock(0)}
+ if(S.admin)unA.push(db.collection('users').onSnapshot(q=>{$('#bA').dataset.n=q.docs.filter(d=>{const x=d.data();return !x.approved&&!x.blocked}).length},()=>{}));
+  if(!u){S.ready=1;S.p=0;setSky(0);dock(0)}
  setTimeout(()=>{if(!S.ready){S.ready=1;route()}},4000)});
 /* admin */
 function admin(){const ov=h('div',{id:'adm'}),close=()=>{S.redraw=null;ov.remove();subs.forEach(f=>f())},subs=[];let users=[],vis=[];
  ov.addEventListener('click',e=>e.target===ov&&close());document.body.append(ov);
- const draw=()=>{const on=users.filter(u=>Date.now()-ms(u.lastSeen)<100000).length,pend=users.filter(u=>!u.approved&&!u.blocked).length;
+ const draw=()=>{const on=users.filter(u=>Date.now()-ms(u.lastSeen)<100000).length,pend=users.filter(u=>!u.approved&&!u.blocked).length,pl=users.filter(u=>!u.approved&&!u.blocked);
+   const apv=u=>db.doc('users/'+u.id).update({approved:true}).then(()=>toast('অনুমোদিত')).catch(()=>toast('অনুমোদন দেওয়া যায়নি'));
+   const pendBox=()=>pl.length?h('div',{class:'pend'},h('h3',{},'অনুমোদনের অপেক্ষায় ('+bn(pl.length)+')'),...pl.map(u=>h('div',{class:'row'},u.photo?h('img',{src:u.photo,referrerpolicy:'no-referrer'}):h('div',{class:'av'},(u.name||'?')[0]),h('div',{class:'mi'},u.name||'নামহীন',h('small',{},u.email)),h('button',{class:'mini p',onclick:()=>apv(u)},'✓ অনুমোদন দিন'),h('button',{class:'mini d',onclick:()=>db.doc('users/'+u.id).update({blocked:true}).catch(()=>toast('ব্লক করা যায়নি'))},'ব্লক'))),pl.length>1?h('button',{class:'btn',onclick:()=>Promise.all(pl.map(apv))},'সবাইকে অনুমোদন দিন'):''):'';
   const tabs=h('div',{class:'tabs'},...[['s','অবস্থা'],['l','চিঠি'],['u','পাঠক ('+bn(users.length)+(pend?' • '+bn(pend)+' অপেক্ষায়':'')+')'],['g','কে কখন']].map(([k,t])=>h('button',{class:S.tab==k?'on':'',onclick:()=>{S.tab=k;draw()}},t)));
   const body=h('div');
-  if(S.tab=='s'){body.append(h('div',{class:'modes'},...Object.entries(MODES).map(([k,v])=>h('button',{class:'mode'+(S.app.mode==k?' on':''),onclick:()=>{const old=S.app.mode;S.app={...S.app,mode:k};draw();db.doc('config/app').set({mode:k},{merge:true}).catch(()=>{S.app.mode=old;draw();toast('বদলানো যায়নি')})}},h('b',{},v[0]),h('span',{},v[1])))),
+  if(S.tab=='s'){body.append(pendBox(),h('div',{class:'modes'},...Object.entries(MODES).map(([k,v])=>h('button',{class:'mode'+(S.app.mode==k?' on':''),onclick:()=>{const old=S.app.mode;S.app={...S.app,mode:k};draw();db.doc('config/app').set({mode:k},{merge:true}).catch(()=>{S.app.mode=old;draw();toast('বদলানো যায়নি')})}},h('b',{},v[0]),h('span',{},v[1])))),
    h('div',{class:'stats'},...[[users.length,'মোট পাঠক'],[on,'এখন অনলাইন'],[users.filter(u=>u.finished).length,'শেষ পর্যন্ত পড়েছে'],[users.filter(u=>u.blocked).length,'ব্লকড']].map(([n,t])=>h('div',{class:'stat'},h('b',{},bn(n)),h('span',{},t)))),
    h('label',{},'বন্ধ থাকলে যে বার্তা দেখাবে (ঐচ্ছিক)',h('input',{id:'am',value:S.app.msg||''})),h('button',{class:'btn',onclick:()=>db.doc('config/app').set({msg:$('#am').value},{merge:true}).then(()=>toast('সংরক্ষিত'))},'বার্তা সংরক্ষণ'))}
   if(S.tab=='l')body.append(h('label',{},'চিঠির লেখা — ফাঁকা লাইন দিলে নতুন অনুচ্ছেদ, শেষে “— নাম” দিলে স্বাক্ষর',h('textarea',{id:'lt',rows:16},S.text||'')),h('button',{class:'btn',onclick:()=>db.doc('config/letter').set({text:$('#lt').value,updatedAt:FV.serverTimestamp()}).then(()=>toast('চিঠি বদলে গেছে'))},'সংরক্ষণ'))
-  if(S.tab=='u')body.append(...(users.length?users:[{}]).sort((a,b)=>ms(b.lastLogin)-ms(a.lastLogin)).map(u=>!u.id?h('p',{},'এখনো কেউ ঢোকেনি।'):h('div',{class:'row'},u.photo?h('img',{src:u.photo,referrerpolicy:'no-referrer'}):h('div',{class:'av'},(u.name||'?')[0]),
+  if(S.tab=='u')body.append(...(users.length?users:[{}]).sort((a,b)=>(a.approved||a.blocked?1:0)-(b.approved||b.blocked?1:0)||ms(b.lastLogin)-ms(a.lastLogin)).map(u=>!u.id?h('p',{},'এখনো কেউ ঢোকেনি।'):h('div',{class:'row'},u.photo?h('img',{src:u.photo,referrerpolicy:'no-referrer'}):h('div',{class:'av'},(u.name||'?')[0]),
    h('div',{class:'mi'},u.name||'নামহীন',h('small',{},u.email),h('small',{},'শেষ লগইন: '+ago(ms(u.lastLogin))+' • '+bn(u.visits||0)+' বার')),
    Date.now()-ms(u.lastSeen)<100000?h('span',{class:'chip g'},'● অনলাইন'):'',
    h('span',{class:'chip '+(u.blocked?'r':u.approved?'g':'y')},u.blocked?'ব্লকড':u.approved?'অনুমোদিত':'অপেক্ষায়'),
    h('div',{},h('div',{class:'bar'},h('i',{style:'width:'+(u.readPct||0)+'%'})),h('small',{},bn(u.readPct||0)+'% পড়া'+(u.finished?' ✓':''))),
-   h('button',{class:'mini p',onclick:()=>db.doc('users/'+u.id).update({approved:!u.approved})},u.approved?'অনুমোদন তুলি':'অনুমোদন'),
+   h('button',{class:'mini p',onclick:()=>db.doc('users/'+u.id).update({approved:!u.approved}).catch(()=>toast('বদলানো যায়নি'))},u.approved?'অনুমোদন তুলি':'অনুমোদন'),
    h('button',{class:'mini',onclick:()=>db.doc('users/'+u.id).update({kick:(u.kick||0)+1})},'লগআউট'),
    h('button',{class:'mini '+(u.blocked?'':'d'),onclick:()=>db.doc('users/'+u.id).update({blocked:!u.blocked})},u.blocked?'আনব্লক':'ব্লক'),
    h('button',{class:'mini d',onclick:function(){if(!this.dataset.s){this.dataset.s=1;this.textContent='নিশ্চিত?';setTimeout(()=>{this.dataset.s='';this.textContent='মুছুন'},3000)}else db.doc('users/'+u.id).delete()}},'মুছুন'))))
