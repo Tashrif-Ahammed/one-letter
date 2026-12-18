@@ -158,7 +158,7 @@ function seal(){const env=h('div',{class:'env'},h('div',{class:'flap'}),h('div',
 let io;function paper(){const L=h('div',{id:'letter'}),ps=(S.text||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
  if(!ps.length)L.append(h('p',{class:'p in beat'},S.admin?'এখনো চিঠি লেখা হয়নি। ⚙ থেকে লিখুন।':'…'));
  ps.forEach((t,i)=>L.append(h('p',{class:'p'+(i==0?' hi':'')+(t[0]=='—'&&i==ps.length-1?' sig':'')},t)));
- const end=h('div',{class:'end'},h('b',{},'— শেষ —'),h('div',{},h('button',{class:'btn ghost',onclick:()=>scrollTo({top:0})},'আবার পড়ি')));L.append(end);
+ const end=h('div',{class:'end',style:'height:1px;margin:0'});L.append(end);
  stage.replaceChildren(L);stage.style.justifyContent='flex-start';io&&io.disconnect();
  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target===end&&!S.fin){S.fin=1;log('finish');hb()}}}),{threshold:.3,rootMargin:'0px 0px -6% 0px'});
  L.querySelectorAll('.p,.end').forEach(e=>io.observe(e));onScroll()}
