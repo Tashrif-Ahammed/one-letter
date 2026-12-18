@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%232a8fd6'/%3E%3Crect%20x='12'%20y='18'%20width='40'%20height='28'%20rx='4'%20fill='%23fff'/%3E%3Cpath%20d='M13%2020l19%2014%2019-14'%20fill='none'%20stroke='%232a8fd6'%20stroke-width='3'%20stroke-linejoin='round'/%3E%3Ccircle%20cx='32'%20cy='36'%20r='4'%20fill='%238a5a3b'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%232a8fd6'/%3E%3Crect%20x='12'%20y='18'%20width='40'%20height='28'%20rx='4'%20fill='%23fff'/%3E%3Cpath%20d='M13%2020l19%2014%2019-14'%20fill='none'%20stroke='%232a8fd6'%20stroke-width='3'%20stroke-linejoin='round'/%3E%3Ccircle%20cx='32'%20cy='36'%20r='4'%20fill='%238a5a3b'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b1a2b">
+<meta name="robots" content="noindex,nofollow">
+<title>একটি চিঠি</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#2a8fd6;--cof:#8a5a3b;--ink:#33251a;--paper:#fbf6ec;--ptx:#33251a;--pmu:#8a7360;--ui:'Hind Siliguri',sans-serif;--ser:'Noto Serif Bengali','Hind Siliguri',serif}
+[data-t=dark]{--paper:rgba(9,22,36,.78);--ptx:#e7eef6;--pmu:#8fa6bd}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--ui);color:#fff;min-height:100vh;background:#0b1a2b;-webkit-font-smoothing:antialiased}
+#sky{position:fixed;inset:0;z-index:-3;background:linear-gradient(180deg,var(--t,#06101e),var(--b,#102a44))}
+#stars{position:fixed;inset:0;z-index:-2;width:100%;height:100%}
+#sun{position:fixed;left:50%;bottom:-30vh;width:150vmax;height:80vmax;transform:translateX(-50%);z-index:-2;opacity:0;background:radial-gradient(closest-side,rgba(255,214,150,.85),rgba(255,190,130,.25) 55%,transparent);pointer-events:none}
+#stage{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 16px;transition:opacity .6s}
+#stage.out{opacity:0}
+.card{width:min(92vw,420px);text-align:center;padding:44px 30px;border-radius:26px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.35);animation:rise .9s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.card h1{font:500 1.9rem var(--ser);letter-spacing:.5px;margin:14px 0 8px}
+.card p{color:#cfe0ef;line-height:1.8;font-size:1.02rem}
+.ico{font-size:2.4rem;filter:drop-shadow(0 0 14px rgba(255,214,150,.5))}
+.btn{margin-top:26px;display:inline-flex;gap:10px;align-items:center;justify-content:center;padding:13px 26px;border:0;border-radius:40px;font:500 1rem var(--ui);cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--sky),#4aa9e6);box-shadow:0 10px 26px rgba(42,143,214,.4);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(42,143,214,.55)}
+.btn.cof{background:linear-gradient(135deg,#8a5a3b,#b0794f);box-shadow:0 10px 26px rgba(138,90,59,.4)}
+.btn.ghost{background:rgba(255,255,255,.1);box-shadow:none;border:1px solid rgba(255,255,255,.22)}
+.tiny{display:block;margin:22px auto 0;background:none;border:0;color:#9db6cc;font:.8rem var(--ui);cursor:pointer;opacity:.7}
+.tiny:hover{opacity:1}
+/* envelope */
+.env{position:relative;width:230px;height:150px;margin:0 auto 34px;background:#e8d5b5;border-radius:8px;box-shadow:0 22px 50px rgba(0,0,0,.45);animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.env:before{content:"";position:absolute;inset:0;border-radius:8px;background:linear-gradient(135deg,transparent 50%,#d9c29c 50%) left/50% 100% no-repeat,linear-gradient(225deg,transparent 50%,#d9c29c 50%) right/50% 100% no-repeat}
+.flap{position:absolute;left:0;top:0;width:100%;height:78px;background:#cfb78d;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.seal{position:absolute;left:50%;top:60px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c58a5c,#7a4a2e);box-shadow:0 3px 8px rgba(0,0,0,.4);z-index:2;transition:opacity .5s}
+.env.open{animation:none}.env.open .flap{transform:rotateX(180deg)}.env.open .seal{opacity:0}
+/* letter */
+#letter{width:min(94vw,700px);margin:70px auto 90px;padding:64px 54px;border-radius:6px 6px 22px 22px;background:var(--paper);color:var(--ptx);box-shadow:0 30px 80px rgba(0,0,0,.35);animation:rise 1.2s both;position:relative}
+[data-t=dark] #letter{backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12)}
+#letter:before{content:"";position:absolute;inset:10px;border:1px solid rgba(138,90,59,.22);border-radius:4px;pointer-events:none}
+.p{font:400 1.2rem/2.1 var(--ser);margin-bottom:1.5em;text-align:justify;opacity:0;transform:translateY(22px);filter:blur(5px);transition:opacity 1.3s,transform 1.3s,filter 1.3s}
+.p.in{opacity:1;transform:none;filter:none}
+.p.hi{font-size:1.55rem;font-weight:500;color:var(--cof)}
+.p.beat{text-align:center;font-size:1.5rem;margin:2.2em 0;color:var(--cof)}
+.p.sig{text-align:right;color:var(--cof);font-weight:500;font-size:1.3rem}
+.end{text-align:center;margin-top:50px;color:var(--pmu);font-size:.95rem;opacity:0;transition:opacity 2s}
+.end.in{opacity:1}
+.end b{display:block;font:500 1.15rem var(--ser);color:var(--cof);margin-bottom:8px}
+.dock{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;display:flex;gap:8px;z-index:50}
+.dock button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,24,40,.45);color:#fff;font-size:1.05rem;cursor:pointer;backdrop-filter:blur(8px);transition:.25s}
+.dock button:hover{transform:scale(1.1);background:rgba(42,143,214,.6)}
+.hide{display:none!important}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:#10283f;color:#fff;padding:11px 22px;border-radius:30px;opacity:0;transition:.4s;z-index:200;pointer-events:none;font-size:.95rem}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+/* admin */
+#adm{position:fixed;inset:0;z-index:100;background:rgba(5,12,20,.72);backdrop-filter:blur(6px);display:flex;justify-content:center;align-items:flex-start;padding:4vh 12px;overflow:auto;animation:rise .4s both}
+.pan{width:min(100%,860px);background:#f7f2e8;color:#33251a;border-radius:22px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.pan h2{font:600 1.35rem var(--ser);display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.pan h2 button{border:0;background:#e6dccb;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem}
+.tabs{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{padding:9px 18px;border:0;border-radius:30px;background:#e9dfcf;cursor:pointer;font:500 .95rem var(--ui);color:#5a4331}
+.tabs button.on{background:var(--sky);color:#fff}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.mode{text-align:left;padding:14px 16px;border-radius:14px;border:2px solid #e3d8c6;background:#fff;cursor:pointer;font:inherit;color:inherit;transition:.2s}
+.mode b{display:block;margin-bottom:3px}.mode span{font-size:.85rem;color:#8a7360}
+.mode:hover{transform:translateY(-2px)}.mode.on{border-color:var(--sky);background:#eaf5fd}
+.stats{display:flex;gap:10px;margin:16px 0;flex-wrap:wrap}
+.stat{flex:1;min-width:110px;background:#fff;border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--sky)}.stat span{font-size:.8rem;color:#8a7360}
+.pan textarea,.pan input{width:100%;border:2px solid #e3d8c6;border-radius:12px;padding:12px;font:1rem/1.8 var(--ser);background:#fff;color:inherit;margin-top:6px}
+.pan textarea:focus{outline:0;border-color:var(--sky)}
+.pan .btn{margin-top:12px;padding:10px 22px;font-size:.95rem}
+.row{display:flex;gap:12px;align-items:center;background:#fff;border-radius:14px;padding:11px 14px;margin-bottom:8px;flex-wrap:wrap}
+.row img,.row .av{width:38px;height:38px;border-radius:50%;background:var(--sky);color:#fff;display:grid;place-items:center;object-fit:cover}
+.row .mi{flex:1;min-width:150px;line-height:1.4}.row small{color:#8a7360;display:block;font-size:.78rem}
+.chip{font-size:.75rem;padding:3px 10px;border-radius:20px;background:#e6dccb}
+.chip.g{background:#d8f0dc;color:#1f6b33}.chip.r{background:#f8d9d4;color:#9a2a1a}.chip.y{background:#fbeccb;color:#8a5a0b}
+.mini{border:0;border-radius:20px;padding:6px 13px;cursor:pointer;font:.82rem var(--ui);background:#e6dccb;color:#4a3626}
+.mini.p{background:var(--sky);color:#fff}.mini.d{background:#c0392b;color:#fff}
+.bar{height:5px;border-radius:5px;background:#e6dccb;overflow:hidden;width:70px;margin-top:4px}.bar i{display:block;height:100%;background:var(--cof)}
+@media(max-width:600px){#letter{padding:46px 24px;margin-top:60px}.p{font-size:1.1rem;line-height:2}.pan{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}.p{filter:none;transform:none}}
+</style>
+</head>
+<body data-t="paper">
+<div id="sky"></div><canvas id="stars"></canvas><div id="sun"></div>
+<audio id="aud" loop preload="none" src="music/piano-moment.mp3"></audio>
+<div class="dock hide" id="dock">
+ <button id="bM" title="সুর">♪</button><button id="bT" title="কাগজের রং">◐</button><button id="bA" class="hide" title="নিয়ন্ত্রণ কক্ষ">⚙</button><button id="bO" title="বের হোন">⏻</button>
+</div>
+<div id="stage"></div>
+<div id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+const $=s=>document.querySelector(s),stage=$('#stage');
+const h=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a){const v=a[x];if(x=='class')e.className=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else e.setAttribute(x,v)}k.flat().forEach(c=>e.append(c&&c.nodeType?c:document.createTextNode(c??'')));return e};
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const ago=t=>{if(!t)return'—';const s=(Date.now()-t)/1e3;if(s<60)return'এইমাত্র';if(s<3600)return bn(Math.floor(s/60))+' মিনিট আগে';if(s<86400)return bn(Math.floor(s/3600))+' ঘণ্টা আগে';return bn(Math.floor(s/86400))+' দিন আগে'};
+const ms=v=>v&&v.toDate?v.toDate().getTime():0;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.i);toast.i=setTimeout(()=>t.classList.remove('on'),2600)};
+firebase.initializeApp(window.FB);
+const auth=firebase.auth(),db=firebase.firestore(),FV=firebase.firestore.FieldValue;
+const S={app:{mode:'approval'},ready:0,opened:0,page:'',p:0,max:0,tab:'s'};
+const MODES={open:['সবার জন্য খোলা','Google দিয়ে যে কেউ ঢুকে পড়তে পারবে'],approval:['অনুমোদন লাগবে','নতুন কেউ ঢুকলে অপেক্ষায় থাকবে, আপনি অনুমোদন দিলে পড়তে পারবে'],closed:['নতুন লগইন বন্ধ','আগে অনুমোদিতরা পড়তে পারবে, নতুন কেউ ঢুকতে পারবে না'],private:['প্রাইভেট','শুধু আপনি চিঠি দেখতে পারবেন, বাকিরা ঢুকলেও কিছু দেখবে না'],locked:['পুরো সাইট তালাবন্ধ','লগইন বোতামও দেখা যাবে না, সাইটটি পুরোপুরি বন্ধ']};
+const NOTE={wait:['⏳','একটু অপেক্ষা করুন','আপনার অনুরোধ পাঠানো হয়েছে। অনুমোদন পেলে এই পাতা নিজেই খুলে যাবে।'],blocked:['🚫','প্রবেশ নেই','এই অ্যাকাউন্ট দিয়ে চিঠিটি দেখা সম্ভব নয়।'],closed:['🔒','নতুন লগইন এখন বন্ধ','আপাতত নতুন কাউকে ঢুকতে দেওয়া হচ্ছে না।'],private:['🕯️','চিঠিটি এখন একান্তই ব্যক্তিগত','এই মুহূর্তে এটি শুধু লেখকের জন্য খোলা।'],locked:['🔒','সাইটটি এখন তালাবন্ধ','কিছুক্ষণ পরে আবার এসো।'],err:['☁️','চিঠিটি আনা যাচ্ছে না','একটু পরে আবার চেষ্টা করো।']};
+/* sky */
+const K=[[0,[6,16,30],[16,42,68]],[.55,[30,78,120],[150,140,130]],[1,[96,170,220],[248,222,186]]];
+const mix=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t));
+function setSky(p){let i=p<.55?0:1,a=K[i],b=K[i+1],t=(p-a[0])/(b[0]-a[0]),s=$('#sky').style;s.setProperty('--t',`rgb(${mix(a[1],b[1],t)})`);s.setProperty('--b',`rgb(${mix(a[2],b[2],t)})`);$('#sun').style.opacity=Math.max(0,(p-.5)*2).toFixed(2);window.SK=1-Math.min(1,p*1.15);document.querySelector('meta[name=theme-color]').content=`rgb(${mix(a[1],b[1],t)})`}
+const cv=$('#stars'),cx=cv.getContext('2d');let ST=[],SH=null;window.SK=1;
+function fit(){cv.width=innerWidth;cv.height=innerHeight;ST=Array.from({length:Math.round(innerWidth*innerHeight/7000)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.4+.3,s:Math.random()*2+.5,o:Math.random()*6}))}
+addEventListener('resize',fit);fit();
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function loop(t){cx.clearRect(0,0,cv.width,cv.height);const k=window.SK;if(k>.02){ST.forEach(s=>{cx.globalAlpha=k*(.35+.65*Math.abs(Math.sin(t/1e3*s.s*.5+s.o)));cx.fillStyle='#fff';cx.beginPath();cx.arc(s.x,s.y,s.r,0,7);cx.fill()});
+if(!SH&&!RM&&Math.random()<.002)SH={x:Math.random()*cv.width*.8+cv.width*.2,y:Math.random()*cv.height*.3,l:0};
+if(SH){SH.x-=9;SH.y+=4;SH.l++;const g=cx.createLinearGradient(SH.x,SH.y,SH.x+90,SH.y-40);g.addColorStop(0,'rgba(255,255,255,'+k+')');g.addColorStop(1,'transparent');cx.strokeStyle=g;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(SH.x,SH.y);cx.lineTo(SH.x+90,SH.y-40);cx.stroke();if(SH.l>60)SH=null}}requestAnimationFrame(loop)})(0);
+setSky(0);
+/* views */
+function show(node,key){if(S.page===key&&key)return;S.page=key;stage.classList.add('out');setTimeout(()=>{stage.replaceChildren(node);stage.classList.remove('out');scrollTo(0,0)},S.page?350:0)}
+const card=(ico,t,p,...x)=>h('div',{class:'card'},h('div',{class:'ico'},ico),h('h1',{},t),h('p',{},p),...x);
+const note=k=>{const n=NOTE[k];S.p=0;setSky(0);dock(0);show(card(n[0],n[1],n[2],S.user?h('button',{class:'tiny',onclick:()=>auth.signOut()},'অন্য অ্যাকাউন্টে যাই'):''),'n'+k)};
+const login=()=>{const pr=new firebase.auth.GoogleAuthProvider();auth.signInWithPopup(pr).catch(e=>{if(e.code&&/popup|cancelled/.test(e.code)&&!/closed-by-user|cancelled-popup/.test(e.code))auth.signInWithRedirect(pr);else if(!/closed-by-user|cancelled/.test(e.code||''))toast('লগইন হয়নি, আবার চেষ্টা করো')})};
+function gate(){const m=S.app.mode;setSky(0);dock(0);
+ const lock=m==='locked';
+ show(card(lock?'🔒':'✉️','একটি চিঠি',lock?(S.app.msg||NOTE.locked[2]):'শুধু একজনের জন্য লেখা। পড়তে হলে প্রথমে পরিচয়টুকু জানাও।',
+  lock?'':h('button',{class:'btn',onclick:login},'Login with Google'),
+  m==='closed'&&!lock?h('p',{style:'margin-top:16px;font-size:.85rem;opacity:.7'},'নতুন লগইন আপাতত বন্ধ আছে'):'',
+  lock?h('button',{class:'tiny',onclick:login},'লেখকের প্রবেশ'):'',
+  window.DEMO?h('button',{class:'tiny',onclick:()=>auth.signInWithPopup('admin')},'(ডেমো) অ্যাডমিন হিসেবে ঢুকি'):''),'gate'+m)}
+const dock=on=>{$('#dock').classList.toggle('hide',!on);$('#bA').classList.toggle('hide',!S.admin)};
+/* routing */
+function route(){if(!S.ready)return;const m=S.app.mode||'approval';
+ if(!S.user)return gate();
+ if(S.admin)return letter();
+ if(m==='locked')return note('locked');if(m==='private')return note('private');
+ if(!S.me){if(m==='closed')return note('closed');if(!S.mk){S.mk=1;const u=S.user;db.doc('users/'+u.uid).set({name:u.displayName||'',email:u.email||'',photo:u.photoURL||'',approved:m==='open',createdAt:FV.serverTimestamp(),lastLogin:FV.serverTimestamp(),visits:0}).catch(()=>{S.mk=0;note('err')})}return}
+ if(S.me.blocked)return note('blocked');
+ if(m!=='open'&&!S.me.approved)return note('wait');
+ letter()}
+function letter(){if(S.err)return note('err');
+ if(!S.unL){S.unL=db.doc('config/letter').onSnapshot(s=>{S.text=s.exists?s.data().text:'';S.err=0;S.page==='letter'&&paper();route()},()=>{S.err=1;S.unL&&S.unL();S.unL=0;route()})}
+ if(S.text==null)return;
+ if(!S.logged&&!S.admin){S.logged=1;log('login',1)}
+ dock(1);
+ if(!S.opened)return seal();
+ if(S.page!=='letter'){S.page='letter';stage.replaceChildren();paper()}}
+function seal(){const env=h('div',{class:'env'},h('div',{class:'flap'}),h('div',{class:'seal'}));
+ const b=h('button',{class:'btn cof',onclick:()=>{env.classList.add('open');b.disabled=1;music(1);log('open');setTimeout(()=>{S.opened=1;S.page='';stage.classList.add('out');setTimeout(()=>{stage.classList.remove('out');route()},500)},1100)}},'Open');
+ show(h('div',{style:'text-align:center'},env,h('p',{style:'font:400 1.15rem var(--ser);color:#cfe0ef;margin-bottom:6px'},'একটি চিঠি, তোমার জন্য'),b),'seal')}
+let io;function paper(){const L=h('div',{id:'letter'}),ps=(S.text||'').split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean);
+ if(!ps.length)L.append(h('p',{class:'p in beat'},S.admin?'এখনো চিঠি লেখা হয়নি। ⚙ থেকে লিখুন।':'…'));
+ ps.forEach((t,i)=>L.append(h('p',{class:'p'+(i==0?' hi':'')+(t[0]=='—'&&i==ps.length-1?' sig':'')},t)));
+ const end=h('div',{class:'end'},h('b',{},'— শেষ —'),h('div',{},h('button',{class:'btn ghost',onclick:()=>scrollTo({top:0})},'আবার পড়ি')));L.append(end);
+ stage.replaceChildren(L);stage.style.justifyContent='flex-start';io&&io.disconnect();
+ io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target===end&&!S.fin){S.fin=1;log('finish');hb()}}}),{threshold:.3,rootMargin:'0px 0px -6% 0px'});
+ L.querySelectorAll('.p,.end').forEach(e=>io.observe(e));onScroll()}
+function onScroll(){if(S.page!=='letter')return;const d=document.documentElement.scrollHeight-innerHeight;S.p=d>0?Math.min(1,scrollY/d):1;S.max=Math.max(S.max,S.p);setSky(S.p)}
+addEventListener('scroll',onScroll,{passive:true});
+/* tracking */
+function log(ev,first){if(S.admin||!S.user)return;const u=S.user;db.collection('visits').add({uid:u.uid,name:u.displayName||'',email:u.email||'',at:FV.serverTimestamp(),ev}).catch(()=>{});
+ if(first)db.doc('users/'+u.uid).update({lastLogin:FV.serverTimestamp(),lastSeen:FV.serverTimestamp(),visits:FV.increment(1),name:u.displayName||'',photo:u.photoURL||''}).catch(()=>{})}
+function hb(){if(S.admin||!S.user||S.page!=='letter')return;const o={lastSeen:FV.serverTimestamp(),readPct:Math.round(S.max*100)};if(S.fin)o.finished=true;db.doc('users/'+S.user.uid).update(o).catch(()=>{})}
+setInterval(()=>document.hidden||hb(),45000);
+/* music + dock */
+const aud=$('#aud');let mOn=0;
+function music(on){mOn=on;$('#bM').textContent=on?'♪':'✕';clearInterval(music.f);if(on){aud.preload='auto';aud.volume=0;aud.play().then(()=>{music.f=setInterval(()=>{aud.volume=Math.min(.5,aud.volume+.03);if(aud.volume>=.5)clearInterval(music.f)},150)}).catch(e=>{mOn=0;$('#bM').textContent='✕';toast('গান চালু করতে ♪ চাপো')})}else aud.pause()}
+aud.addEventListener('error',()=>toast('গানের ফাইল লোড হয়নি'));
+$('#bM').onclick=()=>music(!mOn);
+$('#bT').onclick=()=>{const b=document.body;b.dataset.t=b.dataset.t=='dark'?'paper':'dark'};
+$('#bO').onclick=()=>auth.signOut();
+$('#bA').onclick=()=>admin();
+/* auth */
+let unA=[];
+auth.onAuthStateChanged(u=>{unA.forEach(f=>f());unA=[];S.unL&&S.unL();Object.assign(S,{user:u,me:null,mk:0,unL:0,text:null,err:0,logged:0,fin:0,page:'',opened:0,max:0});stage.style.justifyContent='';music(0);
+ S.admin=!!u&&(u.email||'').toLowerCase()===(window.OWNER||'').toLowerCase()&&u.emailVerified!==false;
+ const an=db.doc('config/app').onSnapshot(s=>{S.app=s.exists?s.data():{mode:'approval'};S.ready=1;route()},()=>{S.ready=1;route()});unA.push(an);
+ if(u&&!S.admin)unA.push(db.doc('users/'+u.uid).onSnapshot(s=>{S.me=s.exists?s.data():null;route()},()=>route()));
+ if(!u){S.ready=1;S.p=0;setSky(0);dock(0)}
+ setTimeout(()=>{if(!S.ready){S.ready=1;route()}},4000)});
+/* admin */
+function admin(){const ov=h('div',{id:'adm'}),close=()=>{ov.remove();subs.forEach(f=>f())},subs=[];let users=[],vis=[];
+ ov.addEventListener('click',e=>e.target===ov&&close());document.body.append(ov);
+ const draw=()=>{const on=users.filter(u=>Date.now()-ms(u.lastSeen)<100000).length,pend=users.filter(u=>!u.approved&&!u.blocked).length;
+  const tabs=h('div',{class:'tabs'},...[['s','অবস্থা'],['l','চিঠি'],['u','পাঠক ('+bn(users.length)+(pend?' • '+bn(pend)+' অপেক্ষায়':'')+')'],['g','কে কখন']].map(([k,t])=>h('button',{class:S.tab==k?'on':'',onclick:()=>{S.tab=k;draw()}},t)));
+  const body=h('div');
+  if(S.tab=='s'){body.append(h('div',{class:'modes'},...Object.entries(MODES).map(([k,v])=>h('button',{class:'mode'+(S.app.mode==k?' on':''),onclick:()=>db.doc('config/app').set({mode:k},{merge:true}).then(()=>toast('বদলে গেছে'))},h('b',{},v[0]),h('span',{},v[1])))),
+   h('div',{class:'stats'},...[[users.length,'মোট পাঠক'],[on,'এখন অনলাইন'],[users.filter(u=>u.finished).length,'শেষ পর্যন্ত পড়েছে'],[users.filter(u=>u.blocked).length,'ব্লকড']].map(([n,t])=>h('div',{class:'stat'},h('b',{},bn(n)),h('span',{},t)))),
+   h('label',{},'বন্ধ থাকলে যে বার্তা দেখাবে (ঐচ্ছিক)',h('input',{id:'am',value:S.app.msg||''})),h('button',{class:'btn',onclick:()=>db.doc('config/app').set({msg:$('#am').value},{merge:true}).then(()=>toast('সংরক্ষিত'))},'বার্তা সংরক্ষণ'))}
+  if(S.tab=='l')body.append(h('label',{},'চিঠির লেখা — ফাঁকা লাইন দিলে নতুন অনুচ্ছেদ, শেষে “— নাম” দিলে স্বাক্ষর',h('textarea',{id:'lt',rows:16},S.text||'')),h('button',{class:'btn',onclick:()=>db.doc('config/letter').set({text:$('#lt').value,updatedAt:FV.serverTimestamp()}).then(()=>toast('চিঠি বদলে গেছে'))},'সংরক্ষণ'))
+  if(S.tab=='u')body.append(...(users.length?users:[{}]).sort((a,b)=>ms(b.lastLogin)-ms(a.lastLogin)).map(u=>!u.id?h('p',{},'এখনো কেউ ঢোকেনি।'):h('div',{class:'row'},u.photo?h('img',{src:u.photo,referrerpolicy:'no-referrer'}):h('div',{class:'av'},(u.name||'?')[0]),
+   h('div',{class:'mi'},u.name||'নামহীন',h('small',{},u.email),h('small',{},'শেষ লগইন: '+ago(ms(u.lastLogin))+' • '+bn(u.visits||0)+' বার')),
+   Date.now()-ms(u.lastSeen)<100000?h('span',{class:'chip g'},'● অনলাইন'):'',
+   h('span',{class:'chip '+(u.blocked?'r':u.approved?'g':'y')},u.blocked?'ব্লকড':u.approved?'অনুমোদিত':'অপেক্ষায়'),
+   h('div',{},h('div',{class:'bar'},h('i',{style:'width:'+(u.readPct||0)+'%'})),h('small',{},bn(u.readPct||0)+'% পড়া'+(u.finished?' ✓':''))),
+   h('button',{class:'mini p',onclick:()=>db.doc('users/'+u.id).update({approved:!u.approved})},u.approved?'অনুমোদন তুলি':'অনুমোদন'),
+   h('button',{class:'mini '+(u.blocked?'':'d'),onclick:()=>db.doc('users/'+u.id).update({blocked:!u.blocked})},u.blocked?'আনব্লক':'ব্লক'))))
+  if(S.tab=='g')body.append(...(vis.length?vis:[{}]).map(v=>!v.uid?h('p',{},'কোনো লগ নেই।'):h('div',{class:'row'},h('div',{class:'mi'},v.name||v.email,h('small',{},v.email)),h('span',{class:'chip'},{login:'ঢুকেছে',open:'খাম খুলেছে',finish:'শেষ পর্যন্ত পড়েছে'}[v.ev]||v.ev),h('small',{},ago(ms(v.at))))))
+  const p=h('div',{class:'pan'},h('h2',{},'নিয়ন্ত্রণ কক্ষ',h('button',{onclick:close},'✕')),tabs,body);const old=ov.firstChild,sy=ov.scrollTop;ov.replaceChildren(p);ov.scrollTop=sy};
+ subs.push(db.collection('users').onSnapshot(q=>{users=q.docs.map(d=>({id:d.id,...d.data()}));if(!document.activeElement||document.activeElement.tagName!=='TEXTAREA'&&document.activeElement.tagName!=='INPUT')draw()}));
+ subs.push(db.collection('visits').orderBy('at','desc').limit(60).onSnapshot(q=>{vis=q.docs.map(d=>d.data());S.tab=='g'&&draw()}));
+ draw()}
+</script>
+</body>
+</html>
